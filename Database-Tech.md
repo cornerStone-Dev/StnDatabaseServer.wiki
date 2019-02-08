@@ -19,3 +19,6 @@ Write prepared statements
 COMMIT
 
 After this is finished the published then blocks on the first condition (Author doing a write). 
+
+### Reader(s):
+The reader process(es) will process input and immediately do the write. The only optimization here is that there can be prepared statements that can be used without being recreated. Depending on the requested complexity they could all be pre-made lowering overhead. Since we are in WAL mode with one writer this read request should never block*.
