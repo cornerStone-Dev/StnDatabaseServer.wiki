@@ -10,4 +10,6 @@ With the end goal of providing a back-end for an Andriod and iOS app for my Chur
 6. Data first stored locally and then sent to the back end server.
 7. HTTP Post sent to alternate URI "/write" to be routed to "write" SCGI server.
 8. Parse SCGI request.
-9. Process input, check
+9. Process input
+      * Authenticate session token
+      * d
