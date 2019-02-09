@@ -16,6 +16,23 @@ The stats submission database will contain:
 * Time of submission    :: TBD
 * User(First Last Name) :: TEXT
 * activeContacts        :: INTEGER
-* activeContacts        :: INTEGER
-* activeContacts        :: INTEGER
+* newContacts        :: INTEGER
+* bibleStudiesSet        :: INTEGER
+* bibleStudiesMet       :: INTEGER
+* churchPossibilities        :: INTEGER
+* churchGuests        :: INTEGER
+
+## Church Guest Database
+
+The Church Guest Database will contain:
+* churchGuestName :: TEXT
+* description     :: TEXT
+
+## Bible Studys Set Database
+
+The Bible Studys Set Database will contain:
+* bibleStudentName  :: TEXT
+* bibleStudyDescrip :: TEXT
+* bibleStudyPrayer  :: TEXT
+
 A submission to the app(database)
