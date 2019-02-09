@@ -10,10 +10,12 @@ The authentication database schema will contain:
 * Session Cookie        :: BLOB
 * Expiration            :: TBD
 
-## Identity
+## Stats Submission Database
 
-The
-
-
-
+The stats submission database will contain:
+* Time of submission    :: TBD
+* User(First Last Name) :: TEXT
+* activeContacts        :: INTEGER
+* activeContacts        :: INTEGER
+* activeContacts        :: INTEGER
 A submission to the app(database)
