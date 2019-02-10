@@ -3,6 +3,7 @@
 ## Authentication Database
 
 The authentication database schema will contain:
+* User id               :: INTEGER
 * User(e-mail address)  :: TEXT
 * User(First Last Name) :: TEXT
 * Hash of password      :: BLOB
@@ -14,7 +15,7 @@ The authentication database schema will contain:
 
 The stats submission database will contain:
 * Time of submission    :: TBD
-* User(First Last Name) :: TEXT
+* User id               :: INTEGER
 * activeContacts        :: INTEGER
 * newContacts        :: INTEGER
 * bibleStudiesSet        :: INTEGER
