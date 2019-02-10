@@ -3,7 +3,7 @@
 ## Authentication Table
 
 The authentication Table schema will contain:
-* User id               :: INTEGER
+* Auth id               :: INTEGER PRIMARY KEY
 * User(e-mail address)  :: TEXT
 * User(First Last Name) :: TEXT
 * Hash of password      :: BLOB
@@ -11,11 +11,12 @@ The authentication Table schema will contain:
 * Session Cookie        :: BLOB
 * Expiration            :: TBD
 
-## Weekly Stats Table
+## WeeklyStats Table
 
 The stats submission Table will contain:
+* Stats               :: INTEGER PRIMARY KEY
 * Time of submission  :: TBD
-* User id             :: INTEGER Relates to authentication Table
+* Auth id             :: INTEGER Relates to authentication Table
 * activeContacts      :: INTEGER
 * newContacts         :: INTEGER
 * bibleStudiesSet     :: INTEGER
