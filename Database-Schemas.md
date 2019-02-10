@@ -14,7 +14,7 @@ The authentication Table schema will contain:
 ## WeeklyStats Table
 
 The stats submission Table will contain:
-* Stats               :: INTEGER PRIMARY KEY
+* Stats id            :: INTEGER PRIMARY KEY
 * Time of submission  :: TBD
 * Auth id             :: INTEGER Relates to authentication Table
 * activeContacts      :: INTEGER
