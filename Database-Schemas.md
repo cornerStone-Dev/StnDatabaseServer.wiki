@@ -29,6 +29,7 @@ The stats submission Table will contain:
 The Church Guest Table will contain:
 * churchGuestName :: TEXT
 * description     :: TEXT
+* Stats id        :: INTEGER
 
 ## Bible Studys Set Table
 
@@ -36,5 +37,6 @@ The Bible Studys Set Table will contain:
 * bibleStudentName  :: TEXT
 * bibleStudyDescrip :: TEXT
 * bibleStudyPrayer  :: TEXT
+* Stats id          :: INTEGER
 
 A submission to the app(database)
