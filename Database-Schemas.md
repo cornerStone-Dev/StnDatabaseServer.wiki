@@ -1,8 +1,8 @@
 # Database Schemas
 
-## Authentication Database
+## Authentication Table
 
-The authentication database schema will contain:
+The authentication Table schema will contain:
 * User id               :: INTEGER
 * User(e-mail address)  :: TEXT
 * User(First Last Name) :: TEXT
@@ -11,27 +11,27 @@ The authentication database schema will contain:
 * Session Cookie        :: BLOB
 * Expiration            :: TBD
 
-## Stats Submission Database
+## Stats Submission Table
 
-The stats submission database will contain:
-* Time of submission    :: TBD
-* User id               :: INTEGER
-* activeContacts        :: INTEGER
-* newContacts        :: INTEGER
-* bibleStudiesSet        :: INTEGER
-* bibleStudiesMet       :: INTEGER
-* churchPossibilities        :: INTEGER
+The stats submission Table will contain:
+* Time of submission  :: TBD
+* User id             :: INTEGER Relates to authentication Table
+* activeContacts      :: INTEGER
+* newContacts         :: INTEGER
+* bibleStudiesSet     :: INTEGER
+* bibleStudiesMet     :: INTEGER
+* churchPossibilities :: INTEGER
 * churchGuests        :: INTEGER
 
-## Church Guest Database
+## Church Guest Table
 
-The Church Guest Database will contain:
+The Church Guest Table will contain:
 * churchGuestName :: TEXT
 * description     :: TEXT
 
-## Bible Studys Set Database
+## Bible Studys Set Table
 
-The Bible Studys Set Database will contain:
+The Bible Studys Set Table will contain:
 * bibleStudentName  :: TEXT
 * bibleStudyDescrip :: TEXT
 * bibleStudyPrayer  :: TEXT
