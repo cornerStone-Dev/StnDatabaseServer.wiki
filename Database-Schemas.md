@@ -11,7 +11,7 @@ The authentication Table schema will contain:
 * Session Cookie        :: BLOB
 * Expiration            :: TBD
 
-## Stats Submission Table
+## Weekly Stats Table
 
 The stats submission Table will contain:
 * Time of submission  :: TBD
