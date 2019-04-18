@@ -21,4 +21,5 @@ COMMIT
 After this is finished the published then blocks on the first condition (Author doing a write). 
 
 ### Reader(s):
-The reader process(es) will process input and immediately do the read. Since we are in WAL mode with one writer this read request should never block*. The only optimization here is that there can be prepared statements that can be used without being recreated. Using prepared statements without recreating them brought 10,000 reads down to ~2.4 seconds. You can get down to ~2.1-2.2 by using a long running transaction, but with reads and WAL mode this causes an unintended side effect.  
+The reader process(es) will process input and immediately do the read. Since we are in WAL mode with one writer this read request should never block*. 
+The only optimization here is that there can be prepared statements that can be used without being recreated. Using prepared statements without recreating them brought 10,000 reads down to ~2.4 seconds. You can get down to ~2.1-2.2 by using a long running transaction, but with reads and WAL mode this causes an unintended side effect.  
