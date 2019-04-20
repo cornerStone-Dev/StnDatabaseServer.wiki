@@ -12,6 +12,8 @@ The authentication Table schema will contain:
 * User(e-mail address)  :: TEXT
 * User(First Last Name) :: TEXT
 
+NO INDEX REQUIRED
+
 ## WeeklyStats Table
 
 The stats submission Table will contain:
