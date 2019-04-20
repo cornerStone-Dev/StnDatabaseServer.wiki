@@ -3,14 +3,16 @@
 ## Authentication Table
 
 The authentication Table schema will contain:
-* Auth id               :: INTEGER PRIMARY KEY (8 bytes)
-* Access Level          :: INTEGER
-* Expiration            :: INTEGER
-* Session Cookie        :: BLOB (18 bytes) Randomly Generated
-* Hash of Password      :: BLOB (32 bytes)
-* Password Salt         :: BLOB (16 bytes) Randomly Generated
-* User(e-mail address)  :: TEXT
-* User(First Last Name) :: TEXT
+* Auth id                 :: INTEGER PRIMARY KEY (8 bytes)
+* Access Level            :: INTEGER
+* Expiration              :: INTEGER
+* Session Cookie          :: BLOB (18 bytes) Randomly Generated
+* Hash of Password        :: BLOB (32 bytes)
+* Password Salt           :: BLOB (16 bytes) Randomly Generated
+* User(e-mail address)    :: TEXT
+* User(First Last Name)   :: TEXT
+* User(Security Question) :: TEXT ?
+* User(Security Answer)   :: TEXT ?
 
 NO INDEX REQUIRED
 
