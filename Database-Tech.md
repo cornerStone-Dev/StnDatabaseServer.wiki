@@ -2,10 +2,10 @@
 
 The database will be SQLITE used in WAL mode. There will be only one writing process with the traffic specific to it by an URI. There will be a variable number of readers. This design choice leverages SQLITE design such that no one will ever be blocked.
 
-The writer will have a special hybrid real time feature. The main process is Author and a helper thread will be the Publisher. There will be a configurable period between actual writes to the database
+The writer will have a special hybrid real time feature. There will be 5+ processes for single database. There will be 2+ URIs for access in read or write. The processes will be Writer, WriterCommit, Checkpointer, Reader, ReaderEnd.
 
 ### Writer:
-The Writer will receive write requests, back-up requests, and anything else that needs a write lock. Once processed the Author will write to a circular buffer using the dual index Producer Consumer non-blocking design pattern. Once the write to the buffer completes reply with OK.
+The Writer will receive write requests, back-up requests, and anything else that needs a write lock. Assuming we are at rest and we receive a request, we will BEGIN a transaction and send a message to the WriterCommit process. We will process the request and respond. An amount of 0 to N other requests come in and are processed the same. We will then get a request from the WriterCommit after a specified amount of time and we will then COMMIT the transaction go to the rest state and send a message to Checkpointer to begin his work. Haveing an transaction open allows the Writer to be extremely fast.
 
 ### Checkpointer
 The Checkpointer will be "unblocked" upon the Author doing a write. He will then immediately block on a timed wait for the configurable period. At the end of the period he will access the non-blocking data structure and complete all the writes that have accumulated while he was waiting. This is because for SQLITE doing block writes extremely fast.
