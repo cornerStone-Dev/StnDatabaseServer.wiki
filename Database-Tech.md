@@ -5,7 +5,7 @@ The database will be SQLITE used in WAL mode. There will be only one writing pro
 The writer will have a special hybrid real time feature. There will be 5+ processes for single database. There will be 2+ URIs for access in read or write. The processes will be Writer, WriterCommit, Checkpointer, Reader, ReaderEnd.
 
 ### Writer:
-The Writer will receive write requests, back-up requests, and anything else that needs a write lock. Assuming we are at rest and we receive a request, we will BEGIN a transaction and send a message to the WriterCommit process. We will process the request and respond. An amount of 0 to N other requests come in and are processed the same. We will then get a request from the WriterCommit after a specified amount of time and we will then COMMIT the transaction, go to the rest state and send a message to Checkpointer to begin his work. Having an transaction open allows the Writer to be extremely fast.
+The Writer will receive write requests, back-up requests, and anything else that needs a write lock. Assuming we are at rest and we receive a request, we will BEGIN a transaction and send a message to the WriterCommit process. We will process the request and respond. An amount of 0 to N other requests come in and are processed the same. We will then get a request from the WriterCommit after a specified amount of time and we will then COMMIT the transaction, go to the rest state and send a message to Checkpointer to begin his work. Having a transaction open allows the Writer to be extremely fast.
 
 ### WriterCommit:
 The WriterCommit process will send a commit message to the Writer so he will commit his transaction after a configurable amount of time. This allows for writes to be batched together into the WAL.
